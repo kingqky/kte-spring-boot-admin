@@ -61,14 +61,14 @@ logging:
 ding-talk:
   enabled: false
   start-up: on
-  access-token: e71ae131e3f7e88e51689d9a99041e141c74637fdee41a8e7d5f60421c3d05e5
-  sign-key: SECb62dd9e4b4983348552d772d9faed240f83cd8e7ed66fc6c63cd7f32226d9c7e
+  access-token: xxxxxxxxxxxx
+  sign-key: xxxxxxxxxxxxxxxxx
 
 we-com:
   enabled: true       # 用企业微信就改成 true，可把 ding-talk.enabled 改成 false
   start-up: on
   url: https://qyapi.weixin.qq.com/cgi-bin/webhook/send
-  key: 8960f1ec-e86e-4e8f-bb4f-9e507ce22841
+  key: xxxxxxxxxx
 
 # 多 Nacos namespace 聚合监控（单 SBA 实例监控多个 namespace 下的服务实例）
 # key 为展示别名(同时作为 SBA 中服务名前缀)，value 为 Nacos namespaceId；value 为空字符串表示 public
