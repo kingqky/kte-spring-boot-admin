@@ -1,0 +1,128 @@
+{
+  "groups": [
+    {
+      "name": "ding-talk",
+      "type": "com.kte.notify.DingTalkConfig",
+      "sourceType": "com.kte.notify.DingTalkConfig"
+    },
+    {
+      "name": "kte.discovery.nacos",
+      "type": "com.kte.discovery.MultiNacosDiscoveryProperties",
+      "sourceType": "com.kte.discovery.MultiNacosDiscoveryProperties"
+    },
+    {
+      "name": "spring.boot.admin.discovery",
+      "type": "de.codecentric.boot.admin.server.cloud.discovery.InstanceDiscoveryListener",
+      "sourceType": "com.kte.discovery.MultiNacosDiscoveryConfiguration",
+      "sourceMethod": "instanceDiscoveryListener(de.codecentric.boot.admin.server.cloud.discovery.ServiceInstanceConverter,de.codecentric.boot.admin.server.services.InstanceRegistry,de.codecentric.boot.admin.server.domain.entities.InstanceRepository,com.kte.discovery.MultiNacosDiscoveryConfiguration.MultiNacosDiscoveryHolder)"
+    },
+    {
+      "name": "we-com",
+      "type": "com.kte.notify.WeComConfig",
+      "sourceType": "com.kte.notify.WeComConfig"
+    }
+  ],
+  "properties": [
+    {
+      "name": "ding-talk.access-token",
+      "type": "java.lang.String",
+      "sourceType": "com.kte.notify.DingTalkConfig"
+    },
+    {
+      "name": "ding-talk.at",
+      "type": "com.kte.notify.dingtalk.dto.DingTalkAt",
+      "sourceType": "com.kte.notify.DingTalkConfig"
+    },
+    {
+      "name": "ding-talk.sign-key",
+      "type": "java.lang.String",
+      "sourceType": "com.kte.notify.DingTalkConfig"
+    },
+    {
+      "name": "ding-talk.start-up",
+      "type": "java.lang.Boolean",
+      "description": "调用钉钉通知的开关",
+      "sourceType": "com.kte.notify.DingTalkConfig"
+    },
+    {
+      "name": "ding-talk.url",
+      "type": "java.lang.String",
+      "sourceType": "com.kte.notify.DingTalkConfig"
+    },
+    {
+      "name": "kte.discovery.nacos.enabled",
+      "type": "java.lang.Boolean",
+      "description": "是否启用多 namespace 聚合发现，默认启用",
+      "sourceType": "com.kte.discovery.MultiNacosDiscoveryProperties"
+    },
+    {
+      "name": "kte.discovery.nacos.group",
+      "type": "java.lang.String",
+      "description": "Nacos 分组，为空时取 spring.cloud.nacos.discovery.group 的值",
+      "sourceType": "com.kte.discovery.MultiNacosDiscoveryProperties"
+    },
+    {
+      "name": "kte.discovery.nacos.namespaces",
+      "type": "java.util.Map<java.lang.String,java.lang.String>",
+      "description": "需要聚合监控的 Nacos namespace：key 为展示别名（作为服务名前缀），value 为 namespaceId。 value 为空字符串表示 public 命名空间。 不配置时只使用当前 profile 的 spring.cloud.nacos.discovery.namespace，行为与原项目一致。",
+      "sourceType": "com.kte.discovery.MultiNacosDiscoveryProperties"
+    },
+    {
+      "name": "kte.discovery.nacos.separator",
+      "type": "java.lang.String",
+      "description": "服务名与 namespace 别名之间的分隔符，默认 \"::\"",
+      "sourceType": "com.kte.discovery.MultiNacosDiscoveryProperties"
+    },
+    {
+      "name": "spring.boot.admin.discovery.ignored-instances-metadata",
+      "type": "java.util.Map<java.lang.String,java.lang.String>",
+      "sourceType": "de.codecentric.boot.admin.server.cloud.discovery.InstanceDiscoveryListener"
+    },
+    {
+      "name": "spring.boot.admin.discovery.ignored-services",
+      "type": "java.util.Set<java.lang.String>",
+      "sourceType": "de.codecentric.boot.admin.server.cloud.discovery.InstanceDiscoveryListener"
+    },
+    {
+      "name": "spring.boot.admin.discovery.instances-metadata",
+      "type": "java.util.Map<java.lang.String,java.lang.String>",
+      "sourceType": "de.codecentric.boot.admin.server.cloud.discovery.InstanceDiscoveryListener"
+    },
+    {
+      "name": "spring.boot.admin.discovery.services",
+      "type": "java.util.Set<java.lang.String>",
+      "sourceType": "de.codecentric.boot.admin.server.cloud.discovery.InstanceDiscoveryListener"
+    },
+    {
+      "name": "we-com.at-user-ids",
+      "type": "java.util.List<java.lang.String>",
+      "description": "需要 @ 的成员 userid 列表（markdown 消息中拼成 <@userid>）",
+      "sourceType": "com.kte.notify.WeComConfig"
+    },
+    {
+      "name": "we-com.enabled",
+      "type": "java.lang.Boolean",
+      "description": "是否启用企业微信通知（对应配置 we-com.enabled）",
+      "sourceType": "com.kte.notify.WeComConfig"
+    },
+    {
+      "name": "we-com.key",
+      "type": "java.lang.String",
+      "description": "群机器人 webhook 的 key 参数",
+      "sourceType": "com.kte.notify.WeComConfig"
+    },
+    {
+      "name": "we-com.start-up",
+      "type": "java.lang.Boolean",
+      "description": "调用企业微信通知的开关（对应配置 we-com.start-up）",
+      "sourceType": "com.kte.notify.WeComConfig"
+    },
+    {
+      "name": "we-com.url",
+      "type": "java.lang.String",
+      "description": "企业微信机器人 webhook 地址（不带 key 参数），默认官方地址",
+      "sourceType": "com.kte.notify.WeComConfig"
+    }
+  ],
+  "hints": []
+}

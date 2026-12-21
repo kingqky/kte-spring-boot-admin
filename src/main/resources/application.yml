@@ -1,0 +1,83 @@
+server:
+  port: 8849
+  servlet:
+    context-path: /admin
+
+spring:
+  application:
+    name: @artifactId@
+  cloud:
+    inetutils:
+      preferred-networks:
+        - 192.168.77
+      ignored-interfaces:
+        - .*VMware.*
+        - .*VMnet.*
+        - .*vEthernet.*
+        - .*VirtualBox.*
+        - .*TAP.*
+        - .*aTrust.*
+  boot:
+    admin:
+      ui:
+        title: Monitor Admin
+        brand: <img src="assets/img/icon-spring-boot-admin.svg"><span>Monitor Admin 内部系统请勿暴露</span>
+        # 自定义外部页面
+        external-views:
+          - label: "Nacos"
+            url: http://192.168.20.60:8848/nacos/
+            order: 2000
+          - label: 'Zentao'
+            url: http://192.168.180.10/zentao/my/
+            order: 2100
+      monitor:
+        default-timeout: 20s
+        status-interval: 15s
+        info-lifetime: 2m
+management:
+  endpoints:
+    web:
+      exposure:
+        include: '*'
+        exclude: shutdown
+  endpoint:
+    health:
+      show-details: always
+    logfile:
+      enabled: true
+
+# 配置日志文件
+logging:
+  file:
+    name: '/opt/logs/${spring.application.name}/[${server.port:8080}]/out.log'
+    max-size: 1GB
+  pattern:
+    file: '%clr(%d{yyyy-MM-dd HH:mm:ss.SSS}){faint} %clr(%5p) %clr(${PID}){magenta} %clr(---){faint} %clr([%15.15t]){faint} %clr(%-40.40logger{39}){cyan} %clr(:){faint} %m%n%wEx'
+
+  level:
+    # 屏蔽nacos ClientWorker 的Info日志
+    com.alibaba.nacos.client.config.impl.ClientWorker: WARN
+
+ding-talk:
+  enabled: false
+  start-up: on
+  access-token: e71ae131e3f7e88e51689d9a99041e141c74637fdee41a8e7d5f60421c3d05e5
+  sign-key: SECb62dd9e4b4983348552d772d9faed240f83cd8e7ed66fc6c63cd7f32226d9c7e
+
+we-com:
+  enabled: true       # 用企业微信就改成 true，可把 ding-talk.enabled 改成 false
+  start-up: on
+  url: https://qyapi.weixin.qq.com/cgi-bin/webhook/send
+  key: 8960f1ec-e86e-4e8f-bb4f-9e507ce22841
+
+# 多 Nacos namespace 聚合监控（单 SBA 实例监控多个 namespace 下的服务实例）
+# key 为展示别名(同时作为 SBA 中服务名前缀)，value 为 Nacos namespaceId；value 为空字符串表示 public
+# 不配置 namespaces 时只监控当前 profile 的 spring.cloud.nacos.discovery.namespace，行为与原来一致
+kte:
+  discovery:
+    nacos:
+      enabled: true
+      separator: ":"
+      namespaces:
+         dev: dev
+         test: test

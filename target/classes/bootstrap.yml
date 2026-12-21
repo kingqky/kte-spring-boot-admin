@@ -1,0 +1,74 @@
+spring:
+  profiles:
+    active: dev
+---
+spring:
+  profiles: dev
+  cloud:
+    nacos:
+      config:
+        server-addr: 192.168.20.60:8848
+        file-extension: yaml
+        namespace: dev
+      discovery:
+        server-addr: 192.168.20.60:8848
+        namespace: dev
+        metadata:
+          management:
+            # 这里要适配下健康检查的endpoint
+            context-path: '${server.servlet.context-path}/actuator'
+
+  banner:
+    location: banner/dev.txt
+
+
+---
+spring:
+  profiles: sit
+  cloud:
+    nacos:
+      config:
+        server-addr: 192.168.180.12:8848
+        file-extension: yaml
+      discovery:
+        server-addr: 192.168.180.12:8848
+        metadata:
+          management:
+            # 这里要适配下健康检查的endpoint
+            context-path: '${server.servlet.context-path}/actuator'
+  banner:
+    location: banner/sit.txt
+
+---
+spring:
+  profiles: prod
+  cloud:
+    nacos:
+      config:
+        server-addr: mse-fddd4ac6-nacos-ans.mse.aliyuncs.com:8848
+        file-extension: yaml
+      discovery:
+        server-addr: mse-fddd4ac6-nacos-ans.mse.aliyuncs.com:8848
+        metadata:
+          management:
+            # 这里要适配下健康检查的endpoint
+            context-path: '${server.servlet.context-path}/actuator'
+  banner:
+    location: banner/prod.txt
+
+---
+spring:
+  profiles: uat
+  cloud:
+    nacos:
+      config:
+        server-addr: 192.168.180.17:8848
+        file-extension: yaml
+      discovery:
+        server-addr: 192.168.180.17:8848
+        metadata:
+          management:
+            # 这里要适配下健康检查的endpoint
+            context-path: '${server.servlet.context-path}/actuator'
+  banner:
+    location: banner/uat.txt
